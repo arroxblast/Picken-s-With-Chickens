@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Picken's With Chickens — Reservations</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Picken's With Chickens</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">About</a>
+        <a href="menu.html">Menu</a>
+        <a href="contact.html">Reservations</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container contact">
+      <h1>Make a Reservation</h1>
+      <p class="muted">Please fill out the reservation details below. Contact us by phone or email if you have any questions</p>
+
+      <form action="mailto:reservations@pickenswithchickens.example" method="post" enctype="text/plain" class="res-form" novalidate>
+        <div class="form-row">
+          <div>
+            <label for="date">Date<span aria-hidden="true">*</span></label>
+            <input id="date" name="Date" type="date" required>
+          </div>
+          <div>
+            <label for="time">Time<span aria-hidden="true">*</span></label>
+            <input id="time" name="Time" type="time" required>
+          </div>
+        </div>
+
+        <label for="party">Party size<span aria-hidden="true">*</span></label>
+        <input id="party" name="PartySize" type="number" min="1" max="30" value="2" required>
+
+        <label for="name">Name (under which the party is booked)<span aria-hidden="true">*</span></label>
+        <input id="name" name="Name" type="text" maxlength="100" required>
+        
+        <label for="phone">Phone Number<span aria-hidden="true">*</span></label>
+        <input name="custPhone" id="phone" type="tel" placeholder="(nnn)-nnn-nnnn" pattern="^\d{10}$|^(\(\d{3}\)\s*)?\d{3}[\s-]?\d{4}$">
+        <div class="form-row small">
+          <label><input type="checkbox" name="ConfirmContact" value="Yes"> I agree to be contacted about this reservation</label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit">Request Reservation</button>
+          <button type="reset" class="secondary">Clear</button>
+        </div>
+      </form>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2025 Picken's With Chickens</p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="index.html">About</a>
+        <a href="menu.html">Menu</a>
+        <a href="contact.html">Reservations</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

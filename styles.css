@@ -1,0 +1,202 @@
+
+/* Basic reset and font */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:#f4d9ce;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:#222;
+}
+
+/* container */
+.container{
+  width:calc(100% - 2rem);
+  max-width:1100px;
+  margin:0 auto;
+  padding:1.5rem 0;
+}
+
+/* header */
+.site-header{background:transparent; top:0; z-index:10}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1.25rem;
+}
+img{
+    max-height:300px;
+    border-radius:8px;
+    float: right;
+    margin: 0 0 1rem 1rem; 
+}
+.logo{
+  font-weight:700;
+  color:#8b3e2f; 
+  text-decoration:none;
+  font-size:1.2rem;
+}
+
+/* nav */
+.main-nav a{
+  margin-left:1rem;
+  color:#222;
+  text-decoration:none;
+  font-weight:600;
+}
+.main-nav a:hover{color:#8b3e2f;}
+
+/* sections */
+h1,h2,h3{color:#8b3e2f} 
+h2{margin-top:0}
+.about .split{display:flex; gap:2rem; flex-wrap:wrap}
+.feature-list{display:flex; gap:1rem; flex-wrap:wrap; list-style:none; padding:0}
+.feature-list li{
+  background:#fff;
+  padding:1rem;
+  border-radius:8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06); 
+  min-width:220px
+}
+.muted{color:#666}
+
+/* menu */
+.menu-section{margin-top:1.25rem}
+.menu-items{list-style:none;padding:0;margin:0;display:grid;gap:.75rem}
+.item{
+  background:#fff;
+  padding:1rem;
+  border-radius:10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+.price{float:right;color:#666;font-weight:700} 
+.desc{margin:.25rem 0 0;color:#666} 
+.menu-section.highlight .item{
+  border-left:4px solid #8b3e2f;
+  background: linear-gradient(90deg, #fff, #c0870d);
+}
+
+/* contact / form */
+.res-form{
+  max-width:680px;
+  background:#fff;
+  padding:1.25rem;
+  border-radius:12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06); 
+}
+.res-form label{display:block;margin-top:.75rem;font-weight:600}
+.res-form input[type="text"],
+.res-form input[type="email"],
+.res-form input[type="tel"],
+.res-form input[type="date"],
+.res-form input[type="time"],
+.res-form input[type="number"],
+.res-form textarea{
+  width:100%;
+  padding:.5rem;
+  margin-top:.25rem;
+  border-radius:6px;
+  border:1px solid #e6e6e6;
+  font-size:1rem;
+}
+.form-row{display:flex;gap:1rem}
+.form-row > div{flex:1}
+.form-row.small{align-items:center}
+.form-actions{display:flex;gap:1rem;margin-top:1rem}
+button{
+  background:#8b3e2f;
+  color:white;
+  padding:.6rem .9rem;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+button.secondary{background:#f0f0f0;color:#222} 
+
+/* footer */
+.site-footer{
+    margin-top:2rem;
+    padding:2rem 0;
+    background:linear-gradient(180deg,#dfb09e,#f4d9ce);
+}
+.food{
+    max-height:150px;
+    float:left;
+    margin: 0 1rem 1rem 0;
+}
+.footer-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+}
+
+/* small screens */
+@media (max-width:800px){
+  .about .split{flex-direction:column}
+  .form-row{flex-direction:column}
+  .footer-inner{flex-direction:column;align-items:flex-start}
+  .main-nav a{margin-left:.5rem}
+}
+
+/* Replace/extend the existing .item rules with these */
+.item.item-with-thumb {
+  display: flex;
+  gap: 1rem;                 /* space between image and text */
+  align-items: flex-start;
+  background: #fff;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+/* thumbnail container */
+.item-thumb {
+  margin: 0;
+  flex: 0 0 120px;          /* fixed width; won't shrink below 120px */
+  height: 80px;             /* fixed height */
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+/* image fills the container, cropping as needed */
+.item-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;        /* cover keeps aspect ratio and fills box */
+  display: block;
+}
+
+/* text area grows */
+.item-content {
+  flex: 1 1 auto;
+  min-width: 0;             /* allow text to wrap correctly */
+}
+
+/* maintain price placement */
+.item-content .price {
+  float: right;
+  color: #666;
+  font-weight: 700;
+}
+
+/* Responsive: stack on small screens */
+@media (max-width: 800px) {
+  .item.item-with-thumb {
+    flex-direction: column;
+    gap: .5rem;
+  }
+  .item-thumb {
+    width: 100%;
+    height: auto;
+  }
+  .item-thumb img {
+    height: auto;
+    object-fit: cover;
+  }
+  .item-content .price { float: none; display: inline-block; margin-left: .5rem; }
+}
